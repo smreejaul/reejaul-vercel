@@ -1,61 +1,120 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRightIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
 import { resumeData } from "@/lib/resumeData";
 import ProjectGallery from "@/component/ProjectGallery";
-import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  robots: {
-    index: false,
-    follow: false,
-  },
+  title: "Case Studies & Projects",
+  description:
+    "Enterprise SaaS, AI regulatory intelligence (Ask Kaia), predictive analytics (Lumify360), GRC platforms (Predict360), and healthcare marketplaces architected by Syed Reejaul Hussain.",
 };
 
 export default function Projects() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-white to-slate-50">
+    <div className="min-h-screen bg-slate-950">
       {/* Header */}
-      <div className="max-w-5xl mx-auto pt-15 pb-10 text-center">
-        <h1 className="text-5xl font-bold mb-4 text-gray-900">
-          Featured Projects
-        </h1>
-      </div>
+      <section className="border-b border-white/10 px-6 pt-20 pb-14">
+        <div className="mx-auto max-w-5xl">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-400">
+            Production Systems &amp; Architecture
+          </p>
+          <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            Engineering Case Studies
+          </h1>
+          <p className="mt-4 max-w-3xl text-lg text-slate-400">
+            Real-world enterprise SaaS, AI-powered compliance tools, and
+            high-throughput data platforms shipped for US banking, healthcare,
+            and global organizations.
+          </p>
+        </div>
+      </section>
 
-      {/* Projects Grid */}
-      <section className="px-6 pb-20">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 gap-8">
+      {/* Projects List */}
+      <section className="px-6 py-16">
+        <div className="mx-auto flex max-w-5xl flex-col gap-12">
           {resumeData.keyProjects.map((project, idx) => (
-            <div
-              key={project.name}
-              className="group bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-2xl transition-all duration-300"
+            <article
+              key={project.slug}
+              id={project.slug}
+              className="scroll-mt-24 overflow-hidden rounded-3xl border border-white/10 bg-slate-900/70 transition hover:border-blue-500/40"
             >
-              <div className="p-8 md:p-12">
+              <div className="p-8 md:p-10">
                 {/* Project Header */}
-                <div className="mb-6">
-                  <div className="flex items-start justify-between mb-4">
-                    <div>
-                      <div className="inline-block px-4 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold mb-3">
-                        Project {idx + 1}
-                      </div>
-                      <h2 className="text-3xl md:text-4xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
-                        {project.name}
-                      </h2>
-                    </div>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 font-mono text-xs font-semibold text-blue-300">
+                      0{idx + 1} · {project.category}
+                    </span>
+                    <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300">
+                      {project.role}
+                    </span>
                   </div>
+                </div>
 
-                  <p className="text-lg text-gray-600 leading-relaxed">
-                    {project.description}
-                  </p>
+                <h2 className="mt-4 text-2xl font-bold text-white sm:text-3xl">
+                  {project.name}
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-slate-300">
+                  {project.description}
+                </p>
+
+                {/* Challenge / Architecture / Outcome */}
+                <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+                  <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+                    <p className="font-mono text-xs uppercase tracking-wider text-amber-400">
+                      The Challenge
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                      {project.challenge}
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+                    <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
+                      Architecture
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                      {project.architecture}
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+                    <p className="font-mono text-xs uppercase tracking-wider text-emerald-400">
+                      Outcome
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                      {project.outcome}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Highlights */}
+                <div className="mt-8">
+                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Key Engineering Highlights
+                  </h3>
+                  <ul className="mt-3 space-y-2.5">
+                    {project.highlights.map((highlight) => (
+                      <li
+                        key={highlight}
+                        className="flex items-start gap-2.5 text-sm text-slate-300"
+                      >
+                        <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 {/* Tech Stack */}
-                <div className="mb-8">
-                  <h3 className="text-sm font-bold text-gray-700 uppercase tracking-wider mb-3">
+                <div className="mt-8">
+                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
                     Tech Stack
                   </h3>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     {project.tech.map((t) => (
                       <span
                         key={t}
-                        className="px-4 py-2 bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 text-blue-700 text-sm font-semibold rounded-lg hover:border-blue-400 transition-colors"
+                        className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200"
                       >
                         {t}
                       </span>
@@ -63,105 +122,38 @@ export default function Projects() {
                   </div>
                 </div>
 
-                {/* Highlights */}
-                <div>
-                  <h3 className="text-sm font-bold text-gray-700 uppercase tracking-wider mb-4">
-                    Key Highlights
-                  </h3>
-                  <ul className="space-y-3">
-                    {project.highlights.map((highlight, i) => (
-                      <li key={i} className="flex gap-3 text-gray-700">
-                        <svg
-                          className="flex-shrink-0 h-5 w-5 text-blue-600 mt-0.5"
-                          fill="currentColor"
-                          viewBox="0 0 20 20"
-                        >
-                          <path
-                            fillRule="evenodd"
-                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                            clipRule="evenodd"
-                          />
-                        </svg>
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
                 {/* Project Visuals / Lightbox */}
-                {"images" in project && (
-                  <ProjectGallery
-                    images={
-                      (project as { images?: { src: string; label: string }[] })
-                        .images
-                    }
-                  />
-                )}
+                {project.images && <ProjectGallery images={project.images} />}
               </div>
 
-              {/* Bottom Accent */}
-              <div className="h-1 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:from-blue-500 group-hover:to-purple-500 transition-all"></div>
-            </div>
+              <div className="h-1 bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600" />
+            </article>
           ))}
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-20 px-6">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-6">
-            Ready to start your project?
+      {/* Bottom CTA */}
+      <section className="border-t border-white/10 bg-slate-900/40 px-6 py-16">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="text-3xl font-bold text-white">
+            Want to walk through these architectures live?
           </h2>
-          <p className="text-xl text-gray-300 mb-10">
-            Let&apos;s build something amazing together. Get in touch to discuss
-            your requirements.
+          <p className="mt-3 text-base text-slate-400">
+            I&apos;m happy to discuss micro-frontend trade-offs, AG Grid
+            performance tuning, or AI-assisted delivery workflows in an
+            interview.
           </p>
-          <a
-            href="/contact"
-            className="inline-block px-8 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition-colors"
-          >
-            Get In Touch
-          </a>
-        </div>
-      </section>
-
-      {/* Additional Info */}
-      <section className="px-6 py-20 bg-white">
-        <div className="max-w-5xl mx-auto">
-          <h3 className="text-3xl font-bold mb-12 text-gray-900">
-            What I Bring to Your Project
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Scalable Architecture",
-                description:
-                  "Component-driven design systems that scale across product lines",
-              },
-              {
-                title: "Performance Optimized",
-                description:
-                  "Handling 50,000+ rows of data with virtualisation and intelligent caching",
-              },
-              {
-                title: "Enterprise Ready",
-                description:
-                  "Compliance-aligned solutions for regulated industries like banking",
-              },
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                className="p-6 rounded-lg bg-gradient-to-br from-blue-50 to-purple-50 border border-blue-100"
-              >
-                <h4 className="text-lg font-bold text-gray-900 mb-3">
-                  {item.title}
-                </h4>
-                <p className="text-gray-700">{item.description}</p>
-              </div>
-            ))}
+          <div className="mt-8 flex justify-center gap-4">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-500"
+            >
+              Schedule a Conversation
+              <ArrowRightIcon className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -1,35 +1,65 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRightIcon, BriefcaseIcon } from "@heroicons/react/24/outline";
+import { ArrowRightIcon, CheckIcon } from "@heroicons/react/24/outline";
 import { resumeData } from "@/lib/resumeData";
+
+export const metadata: Metadata = {
+  title: "About & Technical Skills",
+  description:
+    "12+ years of enterprise SaaS, React, TypeScript, Next.js, Node.js, Micro-Frontends, and Multi-Agent AI Workflows.",
+};
 
 export default function About() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-white to-slate-50">
+    <div className="min-h-screen bg-slate-950">
       {/* Hero */}
-      <div className="max-w-4xl mx-auto pt-20 pb-10">
-        <h1 className="text-5xl font-bold mb-6 text-gray-900">About Me</h1>
-        <p className="text-xl text-gray-600 leading-relaxed">
-          {resumeData.summary}
-        </p>
-      </div>
+      <section className="border-b border-white/10 px-6 pt-20 pb-14">
+        <div className="mx-auto max-w-5xl">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-400">
+            Engineering Profile
+          </p>
+          <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            About Me
+          </h1>
+          <p className="mt-5 max-w-4xl text-lg leading-relaxed text-slate-300">
+            {resumeData.summary}
+          </p>
 
-      {/* Core Skills */}
-      <section className="py-16 px-6 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold mb-12 text-gray-900">
-            Technical Skills
+          {/* Relocation & Work Authorization Strip */}
+          <div className="mt-8 flex flex-wrap gap-3">
+            <span className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-xs font-medium text-emerald-300">
+              Availability: {resumeData.additionalInfo.availability}
+            </span>
+            <span className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-slate-300">
+              Relocation: {resumeData.additionalInfo.relocation}
+            </span>
+            <span className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-slate-300">
+              Work Visa: {resumeData.additionalInfo.workVisa}
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Technical Skills */}
+      <section className="border-b border-white/10 px-6 py-16">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-2xl font-bold text-white sm:text-3xl">
+            Technical Skills &amp; AI Workflows
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
             {Object.entries(resumeData.coreSkills).map(([category, skills]) => (
-              <div key={category}>
-                <h3 className="text-lg font-bold mb-4 text-gray-900">
+              <div
+                key={category}
+                className="rounded-2xl border border-white/10 bg-slate-900/70 p-6"
+              >
+                <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-400">
                   {category}
                 </h3>
-                <div className="flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-2">
                   {skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-4 py-2 bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-full text-sm font-medium text-gray-800 hover:border-blue-400 transition-colors"
+                      className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-medium text-slate-200 transition hover:border-blue-400/40"
                     >
                       {skill}
                     </span>
@@ -42,93 +72,56 @@ export default function About() {
       </section>
 
       {/* Domain Expertise */}
-      <section className="py-16 px-6 bg-gradient-to-r from-blue-50 to-purple-50">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold mb-12 text-gray-900">
-            Domain Expertise
+      <section className="border-b border-white/10 bg-slate-900/30 px-6 py-16">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-2xl font-bold text-white sm:text-3xl">
+            Enterprise Domain Expertise
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {resumeData.domainExpertise.map((domain, idx) => (
-              <div key={idx} className="flex gap-4">
-                <div className="flex-shrink-0">
-                  <div className="flex items-center justify-center h-8 w-8 rounded-lg bg-blue-600">
-                    <svg
-                      className="h-5 w-5 text-white"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
+          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {resumeData.domainExpertise.map((domain) => (
+              <div
+                key={domain}
+                className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-slate-900/70 p-5"
+              >
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-600/20 text-blue-400">
+                  <CheckIcon className="h-4 w-4" />
                 </div>
-                <p className="text-gray-700">{domain}</p>
+                <p className="text-sm leading-relaxed text-slate-300">
+                  {domain}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-10 px-6 bg-slate-50">
-        <div className="max-w-4xl mx-auto rounded-3xl border border-blue-200 bg-white p-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white">
-              <BriefcaseIcon className="h-6 w-6" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-blue-600">
-                Experience
-              </p>
-              <p className="text-gray-700">
-                Professional experience has been moved to a dedicated page so
-                the About section stays focused on skills, expertise,
-                certifications, and education.
-              </p>
-            </div>
-          </div>
-          <Link
-            href="/experiences"
-            className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition"
-          >
-            See Full Experience <ArrowRightIcon className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
-
-      {/* Certifications & Education */}
-      <section className="py-16 px-6 bg-gradient-to-r from-slate-900 to-slate-800 text-white">
-        <div className="max-w-4xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
-            {/* Certifications */}
-            <div>
-              <h3 className="text-2xl font-bold mb-8">Certifications</h3>
-              <div className="space-y-4">
-                {resumeData.certifications.map((cert, idx) => (
-                  <div key={idx} className="flex gap-3">
-                    <div className="flex-shrink-0 mt-1">
-                      <div className="h-2 w-2 bg-blue-400 rounded-full"></div>
-                    </div>
-                    <p className="text-gray-200">{cert}</p>
-                  </div>
+      {/* Certifications, Education, Languages */}
+      <section className="px-6 py-16">
+        <div className="mx-auto max-w-5xl">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
+            <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-8">
+              <h3 className="text-xl font-bold text-white">Certifications</h3>
+              <ul className="mt-6 space-y-4">
+                {resumeData.certifications.map((cert) => (
+                  <li key={cert} className="flex items-start gap-3 text-sm text-slate-300">
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-blue-400" />
+                    <span>{cert}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
-            {/* Education */}
-            <div>
-              <h3 className="text-2xl font-bold mb-8">Education</h3>
-              <div className="space-y-6">
-                {resumeData.education.map((edu, idx) => (
-                  <div key={idx}>
-                    <p className="font-semibold text-lg">{edu.degree}</p>
-                    <p className="text-gray-300">{edu.school}</p>
+            <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-8">
+              <h3 className="text-xl font-bold text-white">Education</h3>
+              <div className="mt-6 space-y-6">
+                {resumeData.education.map((edu) => (
+                  <div key={edu.degree}>
+                    <p className="font-semibold text-white">{edu.degree}</p>
+                    <p className="mt-1 text-sm text-slate-300">{edu.school}</p>
                     {edu.year && (
-                      <p className="text-gray-400 text-sm">{edu.year}</p>
+                      <p className="mt-0.5 font-mono text-xs text-slate-400">
+                        {edu.year}
+                      </p>
                     )}
                   </div>
                 ))}
@@ -136,20 +129,40 @@ export default function About() {
             </div>
           </div>
 
-          {/* Languages */}
-          <div className="mt-16 pt-16 border-t border-gray-700">
-            <h3 className="text-2xl font-bold mb-8">Languages</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {resumeData.languages.map((lang, idx) => (
-                <div key={idx} className="flex justify-between items-center">
-                  <span className="font-medium">{lang.language}</span>
-                  <span className="text-gray-400">{lang.proficiency}</span>
+          <div className="mt-8 rounded-2xl border border-white/10 bg-slate-900/70 p-8">
+            <h3 className="text-xl font-bold text-white">Languages</h3>
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {resumeData.languages.map((lang) => (
+                <div
+                  key={lang.language}
+                  className="flex items-center justify-between rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3"
+                >
+                  <span className="font-medium text-white">{lang.language}</span>
+                  <span className="text-xs text-slate-400">
+                    {lang.proficiency}
+                  </span>
                 </div>
               ))}
             </div>
           </div>
+
+          <div className="mt-10 flex flex-wrap justify-between gap-4">
+            <Link
+              href="/experiences"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"
+            >
+              View Full Work Experience
+              <ArrowRightIcon className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+            >
+              Explore Case Studies
+            </Link>
+          </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

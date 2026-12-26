@@ -1,59 +1,95 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRightIcon, BriefcaseIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
+import {
+  ArrowRightIcon,
+  BriefcaseIcon,
+  ChevronRightIcon,
+} from "@heroicons/react/24/outline";
 import { resumeData } from "@/lib/resumeData";
 
+export const metadata: Metadata = {
+  title: "Experience",
+  description:
+    "12+ years of professional software engineering experience at 360factors, Plego Technologies, Techertz, and Coincept Solutions.",
+};
+
 export default function ExperiencesPage() {
-    return (
-        <main className="min-h-screen bg-gradient-to-b from-white to-slate-50">
-            <div className="max-w-5xl mx-auto px-6 pt-20 pb-10">
-                <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-                    <div>
-                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-3xl bg-blue-600 text-white mb-4">
-                            <BriefcaseIcon className="h-6 w-6" />
-                        </div>
-                        <h1 className="text-5xl font-bold mb-4 text-gray-900">Professional Experience</h1>
-                        <p className="text-xl text-gray-600 leading-relaxed">
-                            A dedicated page for my complete career history, responsibilities, and achievements across enterprise frontend engineering roles.
-                        </p>
-                    </div>
-                    <Link
-                        href="/about"
-                        className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800 transition"
-                    >
-                        Back to About
-                        <ArrowRightIcon className="h-4 w-4" />
-                    </Link>
-                </div>
+  return (
+    <div className="min-h-screen bg-slate-950">
+      <section className="border-b border-white/10 px-6 pt-20 pb-14">
+        <div className="mx-auto flex max-w-5xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-blue-400/30 bg-blue-500/10 text-blue-400">
+              <BriefcaseIcon className="h-5 w-5" />
             </div>
+            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+              Professional Experience
+            </h1>
+            <p className="mt-4 max-w-2xl text-lg text-slate-400">
+              12+ years progressing from Frontend Developer to Principal
+              Software Engineer leading 4 development teams in US enterprise
+              SaaS.
+            </p>
+          </div>
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"
+          >
+            View Case Studies
+            <ArrowRightIcon className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
 
-            <section className="px-6 pb-20">
-                <div className="max-w-5xl mx-auto space-y-10">
-                    {resumeData.experience.map((exp, idx) => (
-                        <div key={idx} className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-                            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                                <div>
-                                    <p className="text-sm uppercase tracking-[0.24em] font-semibold text-blue-600 mb-2">
-                                        {exp.duration} · {exp.location}
-                                    </p>
-                                    <h2 className="text-2xl font-bold text-gray-900">{exp.role}</h2>
-                                    <p className="text-lg font-semibold text-blue-600">{exp.company}</p>
-                                </div>
-                            </div>
-
-                            <ul className="mt-6 space-y-4">
-                                {exp.achievements.map((achievement, achievementIndex) => (
-                                    <li key={achievementIndex} className="flex gap-3 text-gray-700">
-                                        <span className="mt-1 text-blue-600">
-                                            <ChevronRightIcon className="h-5 w-5" />
-                                        </span>
-                                        <span>{achievement}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    ))}
+      <section className="px-6 py-16">
+        <div className="mx-auto max-w-5xl space-y-8">
+          {resumeData.experience.map((exp) => (
+            <article
+              key={`${exp.company}-${exp.duration}`}
+              className="rounded-3xl border border-white/10 bg-slate-900/70 p-8"
+            >
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-400">
+                    {exp.duration} · {exp.location}
+                  </p>
+                  <h2 className="mt-2 text-2xl font-bold text-white">
+                    {exp.role}
+                  </h2>
+                  <p className="mt-1 text-base font-medium text-slate-300">
+                    {exp.company}
+                  </p>
                 </div>
-            </section>
-        </main>
-    );
+              </div>
+
+              {exp.tech && (
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {exp.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-300"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <ul className="mt-6 space-y-3.5 border-t border-white/10 pt-6">
+                {exp.achievements.map((achievement) => (
+                  <li
+                    key={achievement}
+                    className="flex items-start gap-3 text-sm leading-relaxed text-slate-300"
+                  >
+                    <ChevronRightIcon className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
+                    <span>{achievement}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
 }
