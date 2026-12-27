@@ -1,78 +1,85 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { resumeData } from "@/lib/resumeData";
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Case Studies" },
+  { href: "/experiences", label: "Experience" },
+  { href: "/about", label: "About & Skills" },
+];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 px-6 py-4">
-      <div className="max-w-6xl mx-auto flex items-center justify-between">
-        {/* Logo */}
+    <nav className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/85 px-6 py-4 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between">
+        {/* Brand */}
         <Link
           href="/"
-          className="flex items-center gap-3 hover:opacity-80 transition"
+          className="flex items-center gap-3 transition hover:opacity-90"
         >
-          <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-lg">R</span>
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 shadow-md shadow-blue-600/20">
+            <span className="text-lg font-bold text-white">R</span>
           </div>
           <div>
-            <div className="font-bold text-lg text-gray-900">
-              Syed Reejaul Hussain
+            <div className="text-base font-bold text-white sm:text-lg">
+              {resumeData.name}
             </div>
-            <div className="text-xs text-gray-600">Principal UX Engineer</div>
+            <div className="font-mono text-[11px] text-blue-400">
+              {resumeData.title}
+            </div>
           </div>
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex gap-8 items-center">
-          <Link
-            href="/"
-            className="text-gray-700 hover:text-blue-600 transition font-medium"
+        <div className="hidden items-center gap-7 md:flex">
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`text-sm font-medium transition ${
+                  isActive
+                    ? "text-white"
+                    : "text-slate-400 hover:text-white"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+          <a
+            href="/Syed-Reejaul-Hussain-Resume.pdf"
+            download="Syed-Reejaul-Hussain-Resume.pdf"
+            className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-blue-400/40 hover:text-white"
           >
-            Home
-          </Link>
-          <Link
-            href="/about"
-            className="text-gray-700 hover:text-blue-600 transition font-medium"
-          >
-            About
-          </Link>
-          <Link
-            href="/experiences"
-            className="text-gray-700 hover:text-blue-600 transition font-medium"
-          >
-            Experience
-          </Link>
-          <Link
-            href="/projects"
-            className="text-gray-700 hover:text-blue-600 transition font-medium"
-          >
-            Projects
-          </Link>
-          {/* <Link
-            href="/blog"
-            className="text-gray-700 hover:text-blue-600 transition font-medium"
-          >
-            Blog
-          </Link> */}
+            Resume PDF
+          </a>
           <Link
             href="/contact"
-            className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium"
+            className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500"
           >
-            Contact
+            Hire / Contact
           </Link>
         </div>
 
         {/* Mobile Hamburger */}
         <button
-          className="md:hidden p-2 hover:bg-gray-100 rounded-lg transition"
+          type="button"
+          className="rounded-lg p-2 text-slate-300 transition hover:bg-white/10 md:hidden"
           onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation menu"
         >
           {menuOpen ? (
             <svg
-              className="w-6 h-6"
+              className="h-6 w-6"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -86,7 +93,7 @@ export default function Navbar() {
             </svg>
           ) : (
             <svg
-              className="w-6 h-6"
+              className="h-6 w-6"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -103,48 +110,38 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {menuOpen && (
-          <div className="absolute top-full left-0 right-0 bg-white border-b border-gray-200 flex flex-col px-6 py-4 gap-3 md:hidden shadow-lg">
-            <Link
-              href="/"
+          <div className="absolute top-full right-0 left-0 flex flex-col gap-2 border-b border-white/10 bg-slate-950/95 px-6 py-4 shadow-xl backdrop-blur-md md:hidden">
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
+                    isActive
+                      ? "bg-white/10 text-white"
+                      : "text-slate-300 hover:bg-white/5 hover:text-white"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+            <a
+              href="/Syed-Reejaul-Hussain-Resume.pdf"
+              download="Syed-Reejaul-Hussain-Resume.pdf"
               onClick={() => setMenuOpen(false)}
-              className="text-gray-700 hover:text-blue-600 transition font-medium py-2"
+              className="mt-1 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-center text-sm font-medium text-slate-200 transition hover:border-blue-400/40 hover:text-white"
             >
-              Home
-            </Link>
-            <Link
-              href="/about"
-              onClick={() => setMenuOpen(false)}
-              className="text-gray-700 hover:text-blue-600 transition font-medium py-2"
-            >
-              About
-            </Link>
-            <Link
-              href="/experiences"
-              onClick={() => setMenuOpen(false)}
-              className="text-gray-700 hover:text-blue-600 transition font-medium py-2"
-            >
-              Experience
-            </Link>
-            <Link
-              href="/projects"
-              onClick={() => setMenuOpen(false)}
-              className="text-gray-700 hover:text-blue-600 transition font-medium py-2"
-            >
-              Projects
-            </Link>
-            <Link
-              href="/blog"
-              onClick={() => setMenuOpen(false)}
-              className="text-gray-700 hover:text-blue-600 transition font-medium py-2"
-            >
-              Blog
-            </Link>
+              Download Resume (PDF)
+            </a>
             <Link
               href="/contact"
               onClick={() => setMenuOpen(false)}
-              className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium"
+              className="mt-2 rounded-xl bg-blue-600 px-5 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-blue-500"
             >
-              Contact
+              Hire / Contact
             </Link>
           </div>
         )}
